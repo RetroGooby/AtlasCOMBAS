@@ -27,16 +27,22 @@ Send the complete room link from **Share live** on the public board. Save a play
 
 ## Update an existing AtlasCOMBAS server
 
-For ordinary app changes you only need **one file**. Open the [latest release](https://github.com/RetroGooby/AtlasCOMBAS/releases/latest) and check the notes for any map or runtime changes first.
+**Version 1.1.0 and newer** — Save live work. Leave the server running and double-click **Update AtlasCOMBAS.cmd** on the server PC. This is the entire update process for normal app releases. No GitHub account, Git installation or extra scheduled task is required.
 
-1. Download [server.cjs](https://github.com/RetroGooby/AtlasCOMBAS/releases/latest/download/server.cjs) on the server PC. Keep that exact filename.
-2. Save live work. Stop the server with **Ctrl+C**, or end its task in Task Scheduler. Keep a private backup of the existing installation.
-3. Replace **app/server.cjs** inside the existing server folder. Leave **LocalData**, **runtime** and **app/public** in place.
-4. Restart with the usual launcher or scheduled task. Refresh the planner with **Ctrl+F5**.
+The updater checks the latest stable release from RetroGooby/AtlasCOMBAS. If your version is current, it leaves the server running. When an update is available, it verifies the GitHub SHA-256 checksums and the publisher signature, then briefly restarts the board. Refresh open browsers after it reports success. Players may need to rejoin.
 
-The new build saves a database snapshot in **LocalData/Backups** before applying schema changes when it detects a different version. Existing rooms, squad access and playbooks stay on the same server. The database still uses the original filename **Houndboard.sqlite**.
+The updater runs only when you open it. It cannot be triggered from the web planner. It only replaces **app/server.cjs**. The server saves its previous build and a verified database snapshot in **LocalData/Backups** and attempts to restore them if the replacement fails to start. Keep independent backups and check disk space periodically. The update snapshots are separate from the seven rotating daily backups.
 
-For an older Houndboard installation or a map or runtime change, use the full ZIP. Stop the server, back it up and merge the extracted AtlasCOMBAS folder's contents into your original installation. Keep the old folder path and **LocalData**. Do not run both copies at the same time.
+### One-time setup for AtlasCOMBAS 1.0 or the earlier AtlasCOMBAS Windows package
+
+1. Download [AtlasCOMBAS-Updater.zip](https://github.com/RetroGooby/AtlasCOMBAS/releases/latest/download/AtlasCOMBAS-Updater.zip) on the server PC and extract it.
+2. Save live work. Stop the server with **Ctrl+C** or end its task in Task Scheduler. Make a private backup of the installation.
+3. Open **Copy into AtlasCOMBAS**. Paste both items into the existing server folder beside **Start AtlasCOMBAS.cmd**. Allow Windows to merge **app** and replace **server.cjs**. Keep **LocalData**, **runtime** and **app/public** in place.
+4. Start the server once using your usual launcher or task. Keep using your existing public address. Double-click **Update AtlasCOMBAS.cmd** to check for updates.
+
+If an update was queued while the server was off, start the normal launcher or task to apply it. If the updater cannot verify a release, leave the installed files in place and check the [release notes](https://github.com/RetroGooby/AtlasCOMBAS/releases/latest). The server account needs write permission on the app and data folders.
+
+For older Houndboard installations or map and runtime changes, use the full Windows ZIP. Stop the server, back it up and merge the extracted AtlasCOMBAS folder’s contents into the existing installation. Keep the same path and **LocalData**. Do not run two copies of the server.
 
 ## Privacy and distribution
 
