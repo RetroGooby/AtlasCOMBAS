@@ -27,6 +27,8 @@ Send the complete room link from **Share live** on the public board. Save a play
 
 ## Update an existing AtlasCOMBAS server
 
+**Update notices in 1.2.0 and later** — Look for the amber **Update** button on the sign-in screen or map toolbar. Select it to see version numbers and instructions. While the planner is in use, the server checks GitHub about every six hours and shares the result across browsers. This check sends no plays, squad codes or room links to GitHub. If GitHub is unavailable, the board keeps working and retries later.
+
 **Version 1.1.0 and newer** — Save live work. Leave the server running and double-click **Update AtlasCOMBAS.cmd** on the server PC. This is the entire update process for normal app releases. No GitHub account, Git installation or extra scheduled task is required.
 
 The updater checks the latest stable release from RetroGooby/AtlasCOMBAS. If your version is current, it leaves the server running. When an update is available, it verifies the GitHub SHA-256 checksums and the publisher signature, then briefly restarts the board. Refresh open browsers after it reports success. Players may need to rejoin.
